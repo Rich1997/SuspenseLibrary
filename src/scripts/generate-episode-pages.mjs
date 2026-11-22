@@ -75,7 +75,7 @@ export function generateEpisodePages() {
       `Listen to "${video.title}" on Sunday Suspense Library.`;
     const escapedDesc = escapeHtml(synopsis);
     const episodeUrl = `${BASE_URL}/${videoId}`;
-    const thumbnailUrl = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+    const thumbnailUrl = `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`;
 
     let html = template;
 
@@ -98,6 +98,14 @@ export function generateEpisodePages() {
     html = html.replace(
       /<meta property="og:image" content=".*?" \/>/i,
       `<meta property="og:image" content="${thumbnailUrl}" />`
+    );
+    html = html.replace(
+      /<meta property="og:image:width" content=".*?" \/>/i,
+      `<meta property="og:image:width" content="1280" />`
+    );
+    html = html.replace(
+      /<meta property="og:image:height" content=".*?" \/>/i,
+      `<meta property="og:image:height" content="720" />`
     );
 
     // Update Twitter card tags

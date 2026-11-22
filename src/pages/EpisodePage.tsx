@@ -34,7 +34,7 @@ export const EpisodePage = () => {
     const prevTwitterTitle = twitterTitle?.getAttribute('content');
 
     const episodeUrl = `${window.location.origin}/${video.videoId}`;
-    const thumbnailUrl = `https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg`;
+    const thumbnailUrl = `https://i.ytimg.com/vi/${video.videoId}/maxresdefault.jpg`;
 
     ogTitle?.setAttribute('content', `${video.title} - Suspense Library`);
     ogImage?.setAttribute('content', thumbnailUrl);
