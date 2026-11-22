@@ -104,7 +104,7 @@ export const FeaturedEpisode: React.FC<FeaturedEpisodeProps> = ({
   const synopsis = showSynopsis ? getCleanSynopsis(video.description) : null
 
   return (
-    <section className="group relative aspect-2/1 w-full overflow-hidden rounded-2xl border border-border/60 bg-card shadow-lg">
+    <section className="group relative aspect-1.5/1 w-full overflow-hidden rounded-2xl border border-border/60 bg-card shadow-lg xs:aspect-2/1">
       <div className="absolute inset-0 z-0 overflow-hidden bg-black">
         <img
           src={`https://i.ytimg.com/vi/${video.videoId}/maxresdefault.jpg`}
@@ -147,11 +147,10 @@ export const FeaturedEpisode: React.FC<FeaturedEpisodeProps> = ({
         </div>
 
         {/* Episode Title */}
-        <Link
-          to={`/${video.videoId}`}
-          className="group/title line-clamp-2 block text-xl leading-tight font-extrabold tracking-tight text-white sm:text-2xl md:text-3xl lg:text-4xl"
-        >
-          {video.title}
+        <Link to={`/${video.videoId}`} className="group/title block text-white">
+          <h2 className="line-clamp-2 text-sm leading-tight font-extrabold tracking-tight xs:text-lg sm:text-xl md:text-2xl lg:text-3xl">
+            {video.title}
+          </h2>
         </Link>
 
         {/* Metadata Row */}
@@ -192,7 +191,7 @@ export const FeaturedEpisode: React.FC<FeaturedEpisodeProps> = ({
         )}
 
         {/* Action Buttons */}
-        <div className="flex flex-wrap items-center gap-2.5 pt-2">
+        <div className="hidden flex-wrap items-center gap-2.5 pt-2 sm:flex">
           <Link to={`/${video.videoId}`}>
             <Button
               size="default"

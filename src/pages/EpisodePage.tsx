@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { User } from 'lucide-react';
 import { getVideoById } from '@/lib/playlist';
@@ -14,6 +15,45 @@ export const EpisodePage = () => {
   const video = videoId ? getVideoById(videoId) : undefined;
 
   useDocumentTitle(video ? video.title : '404 - Page Not Found');
+
+  useEffect(() => {
+    if (!video) return;
+
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    const ogImage = document.querySelector('meta[property="og:image"]');
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    const twitterImg = document.querySelector('meta[name="twitter:image"]');
+    const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+
+    const prevOgTitle = ogTitle?.getAttribute('content');
+    const prevOgImage = ogImage?.getAttribute('content');
+    const prevOgUrl = ogUrl?.getAttribute('content');
+    const prevOgDesc = ogDesc?.getAttribute('content');
+    const prevTwitterImg = twitterImg?.getAttribute('content');
+    const prevTwitterTitle = twitterTitle?.getAttribute('content');
+
+    const episodeUrl = `${window.location.origin}/${video.videoId}`;
+    const thumbnailUrl = `https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg`;
+
+    ogTitle?.setAttribute('content', `${video.title} - Suspense Library`);
+    ogImage?.setAttribute('content', thumbnailUrl);
+    ogUrl?.setAttribute('content', episodeUrl);
+    if (video.description) {
+      ogDesc?.setAttribute('content', video.description.slice(0, 160));
+    }
+    twitterImg?.setAttribute('content', thumbnailUrl);
+    twitterTitle?.setAttribute('content', `${video.title} - Suspense Library`);
+
+    return () => {
+      if (prevOgTitle && ogTitle) ogTitle.setAttribute('content', prevOgTitle);
+      if (prevOgImage && ogImage) ogImage.setAttribute('content', prevOgImage);
+      if (prevOgUrl && ogUrl) ogUrl.setAttribute('content', prevOgUrl);
+      if (prevOgDesc && ogDesc) ogDesc.setAttribute('content', prevOgDesc);
+      if (prevTwitterImg && twitterImg) twitterImg.setAttribute('content', prevTwitterImg);
+      if (prevTwitterTitle && twitterTitle) twitterTitle.setAttribute('content', prevTwitterTitle);
+    };
+  }, [video]);
 
   if (!video) {
     return <NotFoundPage />;
@@ -63,7 +103,7 @@ export const EpisodePage = () => {
               )}
 
               <div className="flex items-center justify-between gap-4 pt-1 flex-nowrap">
-                <LibraryActions videoId={video.videoId} title={video.title} />
+                <LibraryActions videoId={video.videoId} title={video.title} showShare />
               </div>
             </div>
           </div>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Heart, Clock, FolderPlus, Plus, Check } from 'lucide-react';
+import { Heart, Clock, FolderPlus, Plus, Check, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -16,12 +16,14 @@ interface LibraryActionsProps {
   videoId: string;
   title: string;
   variant?: 'compact' | 'full';
+  showShare?: boolean;
 }
 
 export const LibraryActions: React.FC<LibraryActionsProps> = ({
   videoId,
   title,
   variant = 'compact',
+  showShare = false,
 }) => {
   const {
     isFavorite,
@@ -87,6 +89,41 @@ export const LibraryActions: React.FC<LibraryActionsProps> = ({
     }
   };
 
+  const handleShareClick = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    const shareUrl =
+      typeof window !== 'undefined' && window.location.origin
+        ? `${window.location.origin}/${videoId}`
+        : `https://suspenselibrary.netlify.app/${videoId}`;
+
+    const shareData = {
+      title,
+      text: `Listen to "${title}" on Suspense Library`,
+      url: shareUrl,
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        triggerFeedback('Shared successfully');
+        return;
+      } catch (err: unknown) {
+        if (err instanceof Error && err.name === 'AbortError') {
+          return;
+        }
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      triggerFeedback('Link copied to clipboard!');
+    } catch {
+      triggerFeedback('Failed to copy link');
+    }
+  };
+
   if (variant === 'compact') {
     return (
       <div className="relative inline-flex items-center gap-1 -ml-1">
@@ -131,6 +168,18 @@ export const LibraryActions: React.FC<LibraryActionsProps> = ({
         >
           <FolderPlus className="size-3.5" />
         </Button>
+
+        {showShare && (
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            title="Share"
+            onClick={handleShareClick}
+            className="text-muted-foreground hover:text-primary hover:bg-primary/10"
+          >
+            <Share2 className="size-3.5" />
+          </Button>
+        )}
 
         {feedback && (
           <span className="absolute bottom-full mb-1 right-0 z-50 text-[10px] font-medium whitespace-nowrap bg-foreground text-background px-2 py-0.5 rounded shadow-lg animate-in fade-in zoom-in-95">
@@ -230,6 +279,18 @@ export const LibraryActions: React.FC<LibraryActionsProps> = ({
         <FolderPlus className={`size-4 mr-1.5 ${inAnyCustomList ? 'fill-current text-white' : 'text-emerald-500'}`} />
         Custom Lists
       </Button>
+
+      {showShare && (
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={handleShareClick}
+          className="hover:text-primary"
+        >
+          <Share2 className="size-4 mr-1.5" />
+          Share
+        </Button>
+      )}
 
       {feedback && (
         <span className="text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-md border border-primary/20 animate-in fade-in">

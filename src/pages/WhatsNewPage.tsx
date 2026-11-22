@@ -9,6 +9,13 @@ interface ChangelogGroup {
 
 const CHANGELOG: ChangelogGroup[] = [
   {
+    date: "November 22, 2026",
+    items: [
+      "New Featured section on the homepage to showcase new episodes.",
+      "Episode share button with rich title and thumbnail previews when sharing on social platforms.",
+    ],
+  },
+  {
     date: "November 18, 2026",
     items: [
       "Series names are now maintained without spaces (e.g., #ByomkeshBakshi, #ProfessorShonku).",
