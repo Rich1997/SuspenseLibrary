@@ -3,6 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
+  <meta name="color-scheme" content="light dark" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -21,6 +22,23 @@
   <meta name="twitter:image" content="https://suspenselibrary.netlify.app/og-image.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Suspense Library</title>
+  <script>
+    (function () {
+      try {
+        const theme = localStorage.getItem('theme');
+        const isDark =
+          theme === 'dark' ||
+          ((!theme || theme === 'system') &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches);
+        const root = document.documentElement;
+        if (isDark) {
+          root.classList.add('dark');
+        } else {
+          root.classList.add('light');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 
 <body>
