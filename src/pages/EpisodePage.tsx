@@ -16,6 +16,13 @@ export const EpisodePage = () => {
 
   useDocumentTitle(video ? video.title : '404 - Page Not Found');
 
+  // Normalize URL in address bar if lowercased or redirected with trailing slash
+  useEffect(() => {
+    if (video && videoId && videoId !== video.videoId) {
+      window.history.replaceState(null, '', `/${video.videoId}`);
+    }
+  }, [video, videoId]);
+
   useEffect(() => {
     if (!video) return;
 

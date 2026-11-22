@@ -32,6 +32,14 @@ const allVideos: VideoItem[] = Array.from(videoMap.values());
 // Map for O(1) video lookup by videoId
 const videoIdMap = videoMap;
 
+// Map for case-insensitive fallback (e.g. if CDN or browser lowercases or normalizes the path)
+const videoIdLowerMap = new Map<string, VideoItem>();
+allVideos.forEach((v) => {
+  if (v && v.videoId) {
+    videoIdLowerMap.set(v.videoId.toLowerCase(), v);
+  }
+});
+
 // Pre-computed sets of exact series and author names (lowercased) for exact-match filtering
 const knownSeriesNames = new Set<string>();
 const knownAuthorNames = new Set<string>();
@@ -83,7 +91,19 @@ export {
 } from './updateSchedule';
 
 export function getVideoById(videoId: string): VideoItem | undefined {
-  return videoIdMap.get(videoId);
+  if (!videoId) return undefined;
+
+  // 1. Exact match (standard YouTube case-sensitive ID)
+  const exact = videoIdMap.get(videoId);
+  if (exact) return exact;
+
+  // 2. Trim trailing slashes if present
+  const cleanId = videoId.replace(/\/+$/, '');
+  const cleanExact = videoIdMap.get(cleanId);
+  if (cleanExact) return cleanExact;
+
+  // 3. Case-insensitive fallback (fixes CDN / Netlify lowercasing)
+  return videoIdLowerMap.get(cleanId.toLowerCase());
 }
 
 export function getLatestVideos(count = 8): VideoItem[] {
