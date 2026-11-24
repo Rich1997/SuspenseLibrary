@@ -12,7 +12,12 @@
       ],
       "viewCount": 173055,
       "likeCount": 2314,
-      "authors": [],
+      "authors": [
+        {
+          "role": "author",
+          "name": "Prafulla Roy"
+        }
+      ],
       "series": [],
       "originalDate": "",
       "externalLinks": [],
