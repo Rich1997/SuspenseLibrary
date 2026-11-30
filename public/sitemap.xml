@@ -2,39 +2,51 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://suspenselibrary.netlify.app/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://suspenselibrary.netlify.app/episodes</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://suspenselibrary.netlify.app/authors</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://suspenselibrary.netlify.app/series</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://suspenselibrary.netlify.app/whats-new</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://suspenselibrary.netlify.app/about</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://suspenselibrary.netlify.app/Am5gxqvWUzk</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://suspenselibrary.netlify.app/ncxttjV26wA</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://suspenselibrary.netlify.app/8C4A2rormP8</loc>
@@ -3470,12 +3482,6 @@
   </url>
   <url>
     <loc>https://suspenselibrary.netlify.app/5uViY4mqobw</loc>
-    <lastmod>2024-11-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://suspenselibrary.netlify.app/HI5gaYgG4to</loc>
     <lastmod>2024-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
